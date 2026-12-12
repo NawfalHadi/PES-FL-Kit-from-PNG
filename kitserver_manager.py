@@ -61,7 +61,8 @@ except ImportError:
 # Constants & Styling
 # ---------------------------------------------------------------------------
 
-APP_TITLE = "SP Football Life / PES 2021 — Kitserver Manager"
+APP_VERSION = "0.1.0-beta.1"
+APP_TITLE = f"SP Football Life / PES 2021 — Kitserver Manager v{APP_VERSION}"
 RECOMMENDED_SIZE = (2048, 2048)
 PREVIEW_BOX_SIZE = 280
 
@@ -703,11 +704,34 @@ class KitserverManagerApp(BaseTk):
         self.minsize(920, 720)
         self.configure(bg=COLORS["bg"])
 
-        # Paths & state
-        self.script_dir = Path(__file__).resolve().parent
-        self.tools_dir = self.script_dir / "tools"
+        # Paths & state (supports both running as .py script and PyInstaller --onefile .exe)
+        if getattr(sys, "frozen", False):
+            self.script_dir = Path(sys.executable).resolve().parent
+            bundle_dir = Path(getattr(sys, "_MEIPASS", self.script_dir))
+        else:
+            self.script_dir = Path(__file__).resolve().parent
+            bundle_dir = self.script_dir
+
+        external_tools = self.script_dir / "tools"
+        bundled_tools = bundle_dir / "tools"
+        if (external_tools / "texconv.exe").is_file() and (external_tools / "FtexTool.exe").is_file():
+            self.tools_dir = external_tools
+        elif (bundled_tools / "texconv.exe").is_file() and (bundled_tools / "FtexTool.exe").is_file():
+            self.tools_dir = bundled_tools
+        else:
+            self.tools_dir = external_tools
+
         self.texconv_path = self.tools_dir / "texconv.exe"
         self.ftextool_path = self.tools_dir / "FtexTool.exe"
+
+        # Apply custom window icon if available
+        for icon_candidate in (bundle_dir / "assets" / "app_icon.ico", self.script_dir / "assets" / "app_icon.ico"):
+            if icon_candidate.is_file():
+                try:
+                    self.iconbitmap(str(icon_candidate))
+                except tk.TclError:
+                    pass
+                break
 
         self.team_dir: Optional[Path] = None
         self.slots: List[KitSlot] = []
@@ -777,7 +801,7 @@ class KitserverManagerApp(BaseTk):
 
         tk.Label(
             title_col,
-            text="SP Football Life / PES 2021 Kitserver Manager",
+            text=f"SP Football Life / PES 2021 Kitserver Manager  (v{APP_VERSION})",
             font=("Segoe UI", 14, "bold"),
             fg=COLORS["text"],
             bg=COLORS["panel"],
