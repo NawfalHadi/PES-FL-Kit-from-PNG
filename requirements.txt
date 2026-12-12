@@ -1,0 +1,3 @@
+pillow>=10.0.0
+# Optional: enables OS drag-and-drop for PNG files onto the preview area
+tkinterdnd2>=0.3.0

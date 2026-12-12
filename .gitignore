@@ -1,0 +1,23 @@
+# Third-party binaries (download from official releases — see README.md)
+tools/*.exe
+tools/*.dll
+tools/*.config
+
+# Personal / generated club kits & textures
+kits/
+*.ftex
+*.ftexs
+*.dds
+*.bak
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
