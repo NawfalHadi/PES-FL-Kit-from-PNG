@@ -1,0 +1,34 @@
+| Color | Region | Orientation / Notes |
+| --- | --- | --- |
+| Red (`#e63946`) | Shirt Front | Upright (neck top, hem bottom) — contains Brand, Crest & Sponsor boxes |
+| Pink (`#ec4899`) | Shirt Back | Upside down (hem top, neck bottom) |
+| Blue (`#2563eb`) | Long & Short Sleeves | Upper panels = long sleeves; middle panels = short sleeves |
+| Cyan (`#06b6d4`) | Sleeve Cuffs | Outer vertical strips on long sleeves; inner vertical stripe on short sleeves |
+| Yellow (`#facc15`) | Collar | Bottom-center neckline band (`Collar 1`) |
+| Green (`#22c55e`) | Shorts (Right & Left) | Bottom-left = right leg (Crest); bottom-right = left leg (Brand) |
+| Purple (`#9333ea`) | Socks (Right & Left) | Mid-left & mid-right (upright) |
+| Orange (`#f97316`) | Captain's Armband | Top-left strip |
+
+Using the exact real-life football kit details we just analyzed, generate a flat 2D PES 2021 / SP Football Life UV texture map that matches the EXACT pixel layout, aspect ratio (1:1 square), and resolution (2048x2048) of the attached UV color template.
+
+Strictly follow every color-coded zone and orientation from the template without shifting, scaling, or cropping any panel:
+- RED (Shirt Front, UPRIGHT — neck at top, hem at bottom): Apply the exact front jersey color, pattern/sublimation, seams, and side panels.
+- PINK (Shirt Back, UPSIDE DOWN — hem at top, neck at bottom): Apply the matching back jersey design flipped 180° vertically so the neck/upper back aligns with the bottom edge of the pink panel and the hem is at the top. Leave the center back clean for in-game player names and numbers.
+- BLUE (Long Sleeves top-left/top-right & Short Sleeves mid-left/mid-right): Apply the exact sleeve color, stripes, shoulder details, and graphics consistently across both long and short sleeves.
+- CYAN (Sleeve Cuffs): Apply the exact cuff trim color and pattern.
+- YELLOW (Collar): Apply the exact collar color, trim, and ribbing.
+- GREEN (Shorts — Left & Right legs): Apply the matching shorts base color, side stripes/trim, and place the club crest and brand logo inside their dashed anchor boxes.
+- PURPLE (Socks — Left & Right, UPRIGHT): Apply the matching sock color, top bands/hoops, and sock logo inside the dashed box.
+- ORANGE (Captain's Armband): Style cleanly to match the kit palette.
+
+Logo & Sponsor Placement:
+- Place the exact brand logo inside the "BRAND" dashed box (wearer's right chest).
+- Place the exact club crest inside the "CREST" dashed box (wearer's left chest).
+- Place the exact main sponsor centered inside the "MAIN SPONSOR" dashed box.
+- Keep all logos crisp, sharp, undistorted, and proportional.
+
+Output Requirements (CRITICAL):
+- Output MUST be a flat, seamless 2D game texture (top-down UV sheet), NOT a 3D mockup, NOT a photo of a shirt on a hanger/model, and NO fabric wrinkles, body shadows, or studio lighting.
+- COMPLETELY REMOVE all template text labels, dashed boxes, white borders, color guide legend, and corner notes — replace every colored guide area with the real kit texture.
+- Fill background margins outside the panels cleanly with the shirt's base color to prevent edge seams in-game.
+- Maintain crisp 2048x2048 1:1 square resolution matching the template's exact alignment.
